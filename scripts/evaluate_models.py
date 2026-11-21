@@ -5,7 +5,11 @@ import argparse
 import sys
 from pathlib import Path
 
-from sklearn.ensemble import ExtraTreesClassifier, RandomForestClassifier
+from sklearn.ensemble import (
+    ExtraTreesClassifier,
+    GradientBoostingClassifier,
+    RandomForestClassifier,
+)
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier, plot_tree
 
@@ -105,6 +109,12 @@ def main() -> int:
                 max_features="sqrt",
                 random_state=22,
             ).fit(training_features, training_labels)
+            for training_features, training_labels, _, _ in fold_data
+        ]
+        gradient_boosting_models = [
+            GradientBoostingClassifier(random_state=22).fit(
+                training_features, training_labels
+            )
             for training_features, training_labels, _, _ in fold_data
         ]
 
@@ -207,16 +217,27 @@ def main() -> int:
         extra_trees_importances = sum(
             model.feature_importances_ for model in extra_trees_models
         ) / len(extra_trees_models)
+        gradient_boosting_importances = sum(
+            model.feature_importances_ for model in gradient_boosting_models
+        ) / len(gradient_boosting_models)
         averaged_importances = (
-            tree_importances + forest_importances + extra_trees_importances
-        ) / 3
+            tree_importances
+            + forest_importances
+            + extra_trees_importances
+            + gradient_boosting_importances
+        ) / 4
         importance_plots = (
             ("feature_importance_decision_tree", "Decision tree", tree_importances),
             ("feature_importance_random_forest", "Random forest", forest_importances),
             ("feature_importance_extra_trees", "Extra Trees", extra_trees_importances),
             (
+                "feature_importance_gradient_boosting",
+                "Gradient boosting",
+                gradient_boosting_importances,
+            ),
+            (
                 "feature_importance_average",
-                "Average importance (decision tree, random forest, Extra Trees)",
+                "Average importance",
                 averaged_importances,
             ),
         )
