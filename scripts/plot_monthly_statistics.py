@@ -31,6 +31,12 @@ BOOLEAN_FEATURES = tuple(
     for name in FINGERPRINT_NAMES
     if not name.startswith("spending_from_") and name != "txversion_2"
 )
+NSEQUENCE_VALUE_FEATURES = (
+    ("nsequence_0xfffffffd", "0xFFFFFFFD"),
+    ("nsequence_0xfffffffe", "0xFFFFFFFE"),
+    ("nsequence_0xffffffff", "0xFFFFFFFF"),
+)
+NSEQUENCE_VALUE_NAMES = frozenset(name for name, _ in NSEQUENCE_VALUE_FEATURES)
 
 
 def _available_columns(connection):
@@ -143,8 +149,25 @@ def _save_plots(output_dir, months, monthly, input_types, plt):
     output_dir.mkdir(parents=True, exist_ok=True)
     plots = []
 
-    # Save each collected boolean feature separately, including empty charts for absent columns.
+    figure, axis = plt.subplots(figsize=(12, 6))
+    _plot_percentages(
+        axis,
+        months,
+        monthly,
+        NSEQUENCE_VALUE_FEATURES,
+        "Transactions using sequence value (%)",
+        show_legend=False,
+    )
+    axis.set_title("nSequence values")
+    axis.set_xlabel("Year")
+    axis.legend(title="nSequence")
+    figure.tight_layout()
+    plots.append(("nsequence_values.png", figure))
+
+    # Save the remaining boolean features separately, including empty charts for absent columns.
     for feature, label in BOOLEAN_FEATURES:
+        if feature in NSEQUENCE_VALUE_NAMES:
+            continue
         figure, axis = plt.subplots(figsize=(12, 6))
         _plot_percentages(
             axis,
