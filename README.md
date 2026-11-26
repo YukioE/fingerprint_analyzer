@@ -229,7 +229,7 @@ fingerprint_analyzer train
 
 Training dataset: .../data/features.csv
 Samples: 100 | Features: 28 | Wallets: 7
-Class distribution: Bitbox: 10, Blockstream: 11, Core: 13, Electrum: 13, Sparrow: 18, Trezor: 22, Wasabi: 13
+Class distribution: BitBox: 10, Blockstream: 11, Core: 13, Electrum: 13, Sparrow: 18, Trezor: 22, Wasabi: 13
 Random baseline (uniform guess): 14.3% (1/7 labels)
 Unknown feature values: 36 / 2800
 
@@ -239,12 +239,12 @@ Decision Tree
   Per-class one-vs-rest metrics:
     Class            TPr      TNr      FPr      FNr  Precision   Recall       F1  ROC AUC
     -----------  -------  -------  -------  -------  ---------  -------  -------  -------
-    Bitbox         90.0%    96.7%     3.3%    10.0%      75.0%    90.0%    81.8%    93.3%
+    BitBox         90.0%    96.7%     3.3%    10.0%      75.0%    90.0%    81.8%    93.3%
     ...
   Confusion matrix:
-    Actual / Predicted |      Bitbox | Blockstream |        Core |    Electrum |     Sparrow |      Trezor |      Wasabi
+    Actual / Predicted |      BitBox | Blockstream |        Core |    Electrum |     Sparrow |      Trezor |      Wasabi
     -------------------+-------------+-------------+-------------+-------------+-------------+-------------+------------
-    Bitbox             |           9 |           0 |           0 |           0 |           0 |           1 |           0
+    BitBox             |           9 |           0 |           0 |           0 |           0 |           1 |           0
     ...
   Top features:
     nlocktime_anti_fee_sniping: 14.3%
@@ -276,20 +276,20 @@ Transaction: b68df4223acd6231908d19af201d710a496cd4832b724b6e1d16711d8d85f862
   Majority vote: Wasabi (8/9 classifiers)
 
   [1] Decision Tree
-      1. Bitbox (100.0%)
+      1. BitBox (100.0%)
       2. Blockstream (0.0%)
       3. Core (0.0%)
     Reasons: more_than_2_outputs=1, bip69=1, spending_from_p2wpkh=1
 
   [2] Random Forest
       1. Wasabi (57.0%)
-      2. Bitbox (39.0%)
+      2. BitBox (39.0%)
       3. Electrum (2.0%)
     Reasons: bip69=1, more_than_2_outputs=1, nlocktime_zero=1
 
   [3] Extra Trees
       1. Wasabi (53.0%)
-      2. Bitbox (40.0%)
+      2. BitBox (40.0%)
       3. Electrum (5.0%)
     Reasons: bip69=1, more_than_2_outputs=1, nlocktime_zero=1
 
@@ -345,10 +345,10 @@ fingerprint_analyzer ml-change <TXID>
 
 Dataset:          features.csv
 Transaction:      b68df4223acd6231908d19af201d710a496cd4832b724b6e1d16711d8d85f862
-Extra Trees wallet: Bitbox (100.0%)
+Extra Trees wallet: BitBox (100.0%)
 
 Change candidates:
-  - Output 2: Bitbox (100.0%)
+  - Output 2: BitBox (100.0%)
 
 
 Output 0
@@ -362,7 +362,7 @@ Output 1
 Output 2
   Status:       Same wallet as source
   Spent by:     f62341cdacb39b96efc85d2f4ca15f7764128b1135f57a83a984e43dcc68814b
-  Wallet label: Bitbox (100.0%)
+  Wallet label: BitBox (100.0%)
   Fingerprint conflicts: none among known features
 ```
 

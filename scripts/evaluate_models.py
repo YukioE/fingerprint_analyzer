@@ -5,15 +5,11 @@ import argparse
 import sys
 from pathlib import Path
 
-from sklearn.ensemble import (
-    ExtraTreesClassifier,
-    GradientBoostingClassifier,
-    RandomForestClassifier,
-)
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier, plot_tree
 
 from fingerprint_analyzer.ml import (
+    _new_classifier,
     _stratified_folds,
     first_dataset,
     load_feature_dataset,
@@ -57,14 +53,21 @@ def main() -> int:
             {
                 float(alpha)
                 for training_features, training_labels, _, _ in fold_data
-                for alpha in DecisionTreeClassifier(random_state=22)
+                for alpha in DecisionTreeClassifier(
+                    max_features="sqrt",
+                    random_state=22,
+                )
                 .cost_complexity_pruning_path(training_features, training_labels)
                 .ccp_alphas
             }
         )
         pruning_classifiers = [
             [
-                DecisionTreeClassifier(random_state=22, ccp_alpha=alpha).fit(
+                DecisionTreeClassifier(
+                    max_features="sqrt",
+                    random_state=22,
+                    ccp_alpha=alpha,
+                ).fit(
                     training_features, training_labels
                 )
                 for alpha in ccp_alphas
@@ -93,26 +96,27 @@ def main() -> int:
                 / len(fold_data)
             )
 
-        decision_tree = DecisionTreeClassifier(random_state=22).fit(
-            fold_data[0][0], fold_data[0][1]
-        )
+        decision_trees = [
+            _new_classifier("decision-tree", len(training_features)).fit(
+                training_features, training_labels
+            )
+            for training_features, training_labels, _, _ in fold_data
+        ]
+        decision_tree = decision_trees[0]
         random_forests = [
-            RandomForestClassifier(n_estimators=100, random_state=22).fit(
+            _new_classifier("random-forest", len(training_features)).fit(
                 training_features, training_labels
             )
             for training_features, training_labels, _, _ in fold_data
         ]
         extra_trees_models = [
-            ExtraTreesClassifier(
-                n_estimators=100,
-                class_weight="balanced",
-                max_features="sqrt",
-                random_state=22,
-            ).fit(training_features, training_labels)
+            _new_classifier("extra-trees", len(training_features)).fit(
+                training_features, training_labels
+            )
             for training_features, training_labels, _, _ in fold_data
         ]
         gradient_boosting_models = [
-            GradientBoostingClassifier(random_state=22).fit(
+            _new_classifier("gradient-boosting", len(training_features)).fit(
                 training_features, training_labels
             )
             for training_features, training_labels, _, _ in fold_data
@@ -210,7 +214,9 @@ def main() -> int:
         figure.tight_layout()
         figures.append(("decision_tree_structure", figure))
 
-        tree_importances = decision_tree.feature_importances_
+        tree_importances = sum(
+            model.feature_importances_ for model in decision_trees
+        ) / len(fold_data)
         forest_importances = sum(
             model.feature_importances_ for model in random_forests
         ) / len(random_forests)
@@ -237,7 +243,7 @@ def main() -> int:
             ),
             (
                 "feature_importance_average",
-                "Average importance",
+                "Mean across tree-based models",
                 averaged_importances,
             ),
         )

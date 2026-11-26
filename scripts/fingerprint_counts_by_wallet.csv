@@ -1,4 +1,4 @@
-fingerprint,Bitbox,Blockstream,Core,Electrum,Sparrow,Trezor,Wasabi
+fingerprint,BitBox,Blockstream,Core,Electrum,Sparrow,Trezor,Wasabi
 bip69,4,6,2,13,5,3,2
 low_r_grinding,4,11,9,13,15,4,10
 manual_fee_rate_setting,3,6,5,6,2,2,2
