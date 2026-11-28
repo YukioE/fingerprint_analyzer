@@ -18,4 +18,4 @@ def detect(ctx):
     ]
     if not ecdsa_signatures:
         return None
-    return all(signature[3] == 32 for signature in ecdsa_signatures)
+    return all(signature[3] <= 32 for signature in ecdsa_signatures)

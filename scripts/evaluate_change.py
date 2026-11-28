@@ -49,7 +49,7 @@ CLASSIFIER_DISPLAY_NAMES = {
     "extra-trees": "Extra Trees",
     "gradient-boosting": "Gradient Boosting",
     "logistic-regression": "Logistic Regression",
-    "svm-linear": "SVM (Linear)",
+    "svm-linear": "SVM (kernel Linear)",
     "svm-rbf": "SVM (RBF)",
     "knn": "K-Nearest Neighbors",
     "gaussian-nb": "Gaussian Naive Bayes",

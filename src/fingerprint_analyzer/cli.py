@@ -34,7 +34,7 @@ MODEL_NAMES = {
     "extra-trees": "Extra Trees",
     "gradient-boosting": "Gradient Boosting",
     "logistic-regression": "Logistic Regression",
-    "svm-linear": "Linear SVM",
+    "svm-kernel-linear": "Linear Kernel SVM",
     "svm-rbf": "RBF SVM",
     "knn": "K-Nearest Neighbors",
     "gaussian-nb": "Gaussian Naive Bayes",

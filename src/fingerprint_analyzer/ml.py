@@ -40,7 +40,7 @@ ALGORITHMS = (
     "extra-trees",
     "gradient-boosting",
     "logistic-regression",
-    "svm-linear",
+    "svm-kernel-linear",
     "svm-rbf",
     "knn",
     "gaussian-nb",
@@ -142,7 +142,7 @@ def _new_classifier(
             StandardScaler(),
             LogisticRegression(max_iter=1000, random_state=22),
         )
-    if algorithm == "svm-linear":
+    if algorithm == "svm-kernel-linear":
         return make_pipeline(
             StandardScaler(),
             SVC(kernel="linear", random_state=22),

@@ -17,7 +17,7 @@ those features with labeled examples using machine-learning classifiers.
   - Unnecessary-input heuristics.
 - Convert labeled transaction lists into feature datasets.
 - Train and evaluate decision-tree, random-forest, extra-trees,
-  gradient-boosting, logistic-regression, linear-SVM, RBF-SVM,
+  gradient-boosting, logistic-regression, linear-kernel-SVM, RBF-SVM,
   K-nearest-neighbor, and Gaussian naive-Bayes classifiers; identify wallets
   using a vote across all nine classifiers.
 - Compare transaction fingerprints with those of their output spenders using
